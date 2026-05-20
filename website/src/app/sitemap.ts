@@ -6,10 +6,12 @@
  *   - Per-framework pages (`ALLOWED_SLUGS`)
  *   - Per-insight pages (`INSIGHT_ENTRIES`)
  *   - Per-public-agon pages — `clerk_user_id='system'` rows from the
- *     `agons` table, plus any future `is_public=true` rows. The 30
- *     outreach-email slugs (seed task 69b1c08d) land here so Google
- *     Search Console can submit + crawl them; this is the SEO half
- *     of the founder distribution directive.
+ *     `agons` table, plus any future `is_public=true` rows, FILTERED
+ *     to only random-ID slugs (looksLikeShareId). The 30 named outreach
+ *     slugs from seed task 69b1c08d are intentionally EXCLUDED — they
+ *     are personalized outreach pages and must not be search-discoverable.
+ *     See src/lib/sitemap-data.ts and src/app/agora/a/[id]/page.tsx
+ *     (generateMetadata robots branch) for the matching enforcement.
  *   - Per-listicle pages (`LISTICLE_SLUGS`) at changeFrequency=monthly,
  *     priority=0.6. These are the long-tail SEO landing pages at
  *     /listicles/[slug] that feed the Agora conversion funnel.

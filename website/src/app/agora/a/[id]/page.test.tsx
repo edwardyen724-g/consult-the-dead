@@ -51,14 +51,17 @@ import {
 } from "@/lib/share-cta-link";
 
 describe("Agora public share metadata", () => {
-  it("emits canonical social metadata and explicit indexability for a live share", async () => {
+  it("emits canonical social metadata and explicit indexability for a random-ID share", async () => {
+    // Random-style share ID (matches looksLikeShareId — lowercase
+    // a-z/2-9 only, no hyphens). These are the public-shareable surface
+    // and remain indexable.
     getPublicAgonByShareIdMock.mockResolvedValueOnce({
-      share_id: "share-1",
+      share_id: "yez2eewryy",
       topic: "Should a founder ship faster or research longer?",
     });
 
     const metadata = await generateMetadata({
-      params: Promise.resolve({ id: "share-1" }),
+      params: Promise.resolve({ id: "yez2eewryy" }),
       searchParams: Promise.resolve({}),
     });
 
@@ -68,7 +71,7 @@ describe("Agora public share metadata", () => {
         "Should a founder ship faster or research longer?",
       ),
       alternates: {
-        canonical: "https://www.consultthedead.com/agora/a/share-1",
+        canonical: "https://www.consultthedead.com/agora/a/yez2eewryy",
       },
       robots: { index: true, follow: true },
       openGraph: {
@@ -76,11 +79,11 @@ describe("Agora public share metadata", () => {
         description: buildShareDescription(
           "Should a founder ship faster or research longer?",
         ),
-        url: "https://www.consultthedead.com/agora/a/share-1",
+        url: "https://www.consultthedead.com/agora/a/yez2eewryy",
         type: "article",
         siteName: "Consult The Dead",
         images: [
-          "https://www.consultthedead.com/agora/a/share-1/opengraph-image",
+          "https://www.consultthedead.com/agora/a/yez2eewryy/opengraph-image",
         ],
       },
       twitter: {
@@ -90,8 +93,37 @@ describe("Agora public share metadata", () => {
           "Should a founder ship faster or research longer?",
         ),
         images: [
-          "https://www.consultthedead.com/agora/a/share-1/opengraph-image",
+          "https://www.consultthedead.com/agora/a/yez2eewryy/opengraph-image",
         ],
+      },
+    });
+  });
+
+  it("emits noindex,nofollow for named/personalized slugs (e.g. /agora/a/harry-brodsky)", async () => {
+    // Named slugs were generated as outreach landing pages for specific
+    // real people and must not appear in search results. Pages still
+    // resolve (returns the same shape) so direct links from cold
+    // emails still work — only the robots field changes.
+    getPublicAgonByShareIdMock.mockResolvedValueOnce({
+      share_id: "harry-brodsky",
+      topic: "We pivoted from a niche market to a wider audience.",
+    });
+
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ id: "harry-brodsky" }),
+      searchParams: Promise.resolve({}),
+    });
+
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+    // All other social metadata still emits — we want OG/Twitter cards
+    // to render correctly if the URL is shared, just not indexed.
+    expect(metadata).toMatchObject({
+      title: "Agon: We pivoted from a niche market to a wider audience.",
+      alternates: {
+        canonical: "https://www.consultthedead.com/agora/a/harry-brodsky",
+      },
+      openGraph: {
+        url: "https://www.consultthedead.com/agora/a/harry-brodsky",
       },
     });
   });

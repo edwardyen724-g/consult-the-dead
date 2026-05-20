@@ -208,10 +208,12 @@ describe("buildSitemapEntries", () => {
 /* ── buildSitemapEntries — public agon URLs ────────────────────── */
 
 describe("buildSitemapEntries · public agon URLs", () => {
-  it("emits one /agora/a/<share_id> entry per public agon row", () => {
+  it("emits one /agora/a/<share_id> entry per random-ID public agon row", () => {
+    // Random-style share_ids (no hyphens, lowercase a-z/2-9) pass
+    // looksLikeShareId and remain in the sitemap.
     const rows: PublicAgonRow[] = [
-      { share_id: "abhishek-chakravarty", updated_at: "2026-04-15T10:00:00.000Z" },
-      { share_id: "ali-rohde", updated_at: "2026-04-16T11:00:00.000Z" },
+      { share_id: "yez2eewryy", updated_at: "2026-04-15T10:00:00.000Z" },
+      { share_id: "qghxbm2f95", updated_at: "2026-04-16T11:00:00.000Z" },
     ];
     const out = buildSitemapEntries({
       siteUrl: SITE_URL,
@@ -221,16 +223,16 @@ describe("buildSitemapEntries · public agon URLs", () => {
       now: FIXED_NOW,
     });
 
-    const abhishek = out.find(
-      (e) => e.url === `${SITE_URL}/agora/a/abhishek-chakravarty`,
+    const first = out.find(
+      (e) => e.url === `${SITE_URL}/agora/a/yez2eewryy`,
     );
-    expect(abhishek !== undefined).toBeTruthy();
-    if (!abhishek) throw new Error("missing abhishek entry");
+    expect(first !== undefined).toBeTruthy();
+    if (!first) throw new Error("missing yez2eewryy entry");
 
-    expect(abhishek.priority).toBe(0.7);
-    expect(abhishek.changeFrequency).toBe("weekly");
+    expect(first.priority).toBe(0.7);
+    expect(first.changeFrequency).toBe("weekly");
     // Per-row updated_at flows through into lastModified.
-    const lastMod = abhishek.lastModified;
+    const lastMod = first.lastModified;
     expect(lastMod instanceof Date).toBeTruthy();
     if (!(lastMod instanceof Date)) throw new Error("not a date");
     expect(lastMod.toISOString()).toBe("2026-04-15T10:00:00.000Z");
@@ -238,7 +240,7 @@ describe("buildSitemapEntries · public agon URLs", () => {
 
   it("falls back to `now` for rows with null updated_at", () => {
     const rows: PublicAgonRow[] = [
-      { share_id: "alex-van-le", updated_at: null },
+      { share_id: "abcd23xyz9", updated_at: null },
     ];
     const out = buildSitemapEntries({
       siteUrl: SITE_URL,
@@ -247,9 +249,9 @@ describe("buildSitemapEntries · public agon URLs", () => {
       publicAgons: rows,
       now: FIXED_NOW,
     });
-    const alex = out.find((e) => e.url === `${SITE_URL}/agora/a/alex-van-le`);
-    if (!alex) throw new Error("missing alex entry");
-    const lm = alex.lastModified;
+    const entry = out.find((e) => e.url === `${SITE_URL}/agora/a/abcd23xyz9`);
+    if (!entry) throw new Error("missing abcd23xyz9 entry");
+    const lm = entry.lastModified;
     if (!(lm instanceof Date)) throw new Error("not a date");
     expect(lm.toISOString()).toBe(FIXED_NOW.toISOString());
   });
@@ -257,7 +259,7 @@ describe("buildSitemapEntries · public agon URLs", () => {
   it("filters out rows with empty/missing share_id", () => {
     const rows = [
       { share_id: "", updated_at: null },
-      { share_id: "good-slug", updated_at: null },
+      { share_id: "goodshare5", updated_at: null },
       { share_id: undefined as unknown as string, updated_at: null },
     ];
     const out = buildSitemapEntries({
@@ -271,17 +273,21 @@ describe("buildSitemapEntries · public agon URLs", () => {
       .map((e) => e.url)
       .filter((u) => typeof u === "string" && u.includes("/agora/a/"));
     expect(agonUrls.length).toBe(1);
-    expect(agonUrls[0]).toBe(`${SITE_URL}/agora/a/good-slug`);
+    expect(agonUrls[0]).toBe(`${SITE_URL}/agora/a/goodshare5`);
   });
 
-  it("emits exactly 30 entries when given 30 outreach slugs (acceptance)", () => {
-    // The seed-outreach-agons script (task 69b1c08d) inserts 30 rows.
-    // After that runs, the sitemap MUST surface 30 /agora/a/<slug> URLs
-    // — this is the GSC submission acceptance criterion.
-    const rows: PublicAgonRow[] = Array.from({ length: 30 }, (_, i) => ({
-      share_id: `outreach-${String(i + 1).padStart(2, "0")}`,
-      updated_at: null,
-    }));
+  it("excludes named/personalized slugs (hyphenated) from the sitemap", () => {
+    // Named slugs (e.g. `harry-brodsky`, `julian-shapiro`) are
+    // personalized outreach pages. They must NOT appear in the
+    // sitemap — they are intentionally undiscoverable via search.
+    // The pages still resolve via direct link (cold emails work);
+    // this filter only governs sitemap inclusion. See the page-level
+    // generateMetadata for the matching noindex,nofollow.
+    const rows: PublicAgonRow[] = [
+      { share_id: "harry-brodsky", updated_at: null },
+      { share_id: "julian-shapiro", updated_at: null },
+      { share_id: "yez2eewryy", updated_at: null }, // random — IS included
+    ];
     const out = buildSitemapEntries({
       siteUrl: SITE_URL,
       allowedSlugs: [],
@@ -292,14 +298,40 @@ describe("buildSitemapEntries · public agon URLs", () => {
     const agonUrls = out
       .map((e) => e.url)
       .filter((u) => typeof u === "string" && u.includes("/agora/a/"));
-    expect(agonUrls.length).toBe(30);
-    expect(agonUrls[0]).toBe(`${SITE_URL}/agora/a/outreach-01`);
-    expect(agonUrls[29]).toBe(`${SITE_URL}/agora/a/outreach-30`);
+    expect(agonUrls.length).toBe(1);
+    expect(agonUrls[0]).toBe(`${SITE_URL}/agora/a/yez2eewryy`);
+  });
+
+  it("excludes the 30 named outreach slugs and surfaces only random-ID agons", () => {
+    // Inverse of the prior (pre-2026-05-18) GSC acceptance: those 30
+    // outreach slugs (seed task 69b1c08d) are now intentionally hidden
+    // from /sitemap.xml. Mixed input → only the random IDs come through.
+    const named: PublicAgonRow[] = Array.from({ length: 30 }, (_, i) => ({
+      share_id: `outreach-target-${String(i + 1).padStart(2, "0")}`,
+      updated_at: null,
+    }));
+    const random: PublicAgonRow[] = [
+      { share_id: "yez2eewryy", updated_at: null },
+      { share_id: "qghxbm2f95", updated_at: null },
+    ];
+    const out = buildSitemapEntries({
+      siteUrl: SITE_URL,
+      allowedSlugs: [],
+      insightEntries: [],
+      publicAgons: [...named, ...random],
+      now: FIXED_NOW,
+    });
+    const agonUrls = out
+      .map((e) => e.url)
+      .filter((u) => typeof u === "string" && u.includes("/agora/a/"));
+    expect(agonUrls.length).toBe(2);
+    expect(agonUrls).toContain(`${SITE_URL}/agora/a/yez2eewryy`);
+    expect(agonUrls).toContain(`${SITE_URL}/agora/a/qghxbm2f95`);
   });
 
   it("preserves existing framework + insight entries when public agons are added", () => {
     const rows: PublicAgonRow[] = [
-      { share_id: "shared-1", updated_at: null },
+      { share_id: "share2abcde", updated_at: null },
     ];
     const out = buildSitemapEntries({
       siteUrl: SITE_URL,
@@ -314,7 +346,7 @@ describe("buildSitemapEntries · public agon URLs", () => {
     expect(urls).toContain(SITE_URL);
     expect(urls).toContain(`${SITE_URL}/frameworks/isaac-newton`);
     expect(urls).toContain(`${SITE_URL}/insights/newton-pivot`);
-    expect(urls).toContain(`${SITE_URL}/agora/a/shared-1`);
+    expect(urls).toContain(`${SITE_URL}/agora/a/share2abcde`);
   });
 
   it("falls back to relative-rooted URLs when siteUrl is missing (defensive)", () => {
@@ -322,10 +354,11 @@ describe("buildSitemapEntries · public agon URLs", () => {
       siteUrl: undefined as unknown as string,
       allowedSlugs: ["isaac-newton" as FrameworkSlug],
       insightEntries: [],
-      publicAgons: [{ share_id: "x", updated_at: null }],
+      publicAgons: [{ share_id: "abcd234xyz", updated_at: null }],
       now: FIXED_NOW,
     });
-    // Top-level "" + /essay + /frameworks + /insights + /frameworks/isaac-newton + /agora/a/x
+    // Top-level "" + /essay + /frameworks + /insights +
+    // /frameworks/isaac-newton + /agora/a/abcd234xyz
     expect(out.length).toBe(6);
     // Home page url defaults to empty string when origin is missing.
     expect(out[0].url).toBe("");

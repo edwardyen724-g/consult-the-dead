@@ -7,16 +7,25 @@
  * transient DB error never breaks /sitemap.xml generation for the rest of
  * the URL-set (frameworks, insights, top-level pages).
  *
- * Public-agon URL emission is the SEO half of the founder distribution
- * directive: the 30 outreach-email landing pages (seed task 69b1c08d) plus
- * any future user-shared agons need to be crawlable so Google Search
- * Console can index them.
+ * Public-agon URL emission is the SEO surface for the founder
+ * distribution directive: random-ID shared agons (e.g. /agora/a/yez2eewryy)
+ * need to be crawlable so Google Search Console can index them.
+ *
+ * Named/personalized slugs (e.g. /agora/a/harry-brodsky from seed task
+ * 69b1c08d) are intentionally EXCLUDED from the sitemap — they were
+ * generated as cold-outreach landing pages for specific real people and
+ * should not be discoverable via search or sitemap walks. The pages
+ * themselves still resolve via direct link (so the original cold emails
+ * work), and emit `noindex,nofollow` from generateMetadata in
+ * src/app/agora/a/[id]/page.tsx. See looksLikeShareId() for the
+ * classification rule.
  */
 import type { MetadataRoute } from "next";
 import { sql } from "@vercel/postgres";
 
 import type { FrameworkSlug } from "@/lib/frameworks";
 import type { InsightEntry } from "@/lib/insights";
+import { looksLikeShareId } from "@/lib/share-id";
 
 /* ── DB fetch ────────────────────────────────────────────────────────
    Returns the share_id of every agon that should be publicly indexed.
@@ -190,8 +199,13 @@ export function buildSitemapEntries(
     priority: 0.8,
   }));
 
+  // Exclude named/personalized slugs (e.g. `harry-brodsky`) from the
+  // sitemap. They are intentionally undiscoverable; only random share
+  // IDs (passing looksLikeShareId) appear here. See file-level JSDoc
+  // for rationale.
   const publicAgonPages: MetadataRoute.Sitemap = publicAgons
     .filter((row) => typeof row.share_id === "string" && row.share_id.length > 0)
+    .filter((row) => looksLikeShareId(row.share_id))
     .map((row) => ({
       url: `${origin}/agora/a/${row.share_id}`,
       lastModified: parseLastModified(row.updated_at, now),

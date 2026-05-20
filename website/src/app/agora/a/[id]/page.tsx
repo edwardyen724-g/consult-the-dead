@@ -48,6 +48,7 @@ import {
   type FrameworkSlug,
 } from "@/lib/frameworks";
 import { buildOgImageUrl } from "@/lib/og-image-url";
+import { looksLikeShareId } from "@/lib/share-id";
 import {
   SHARE_CTA_BUTTON_LABEL,
   SHARE_CTA_SUBLINE,
@@ -160,11 +161,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const url = `${SITE_ORIGIN}/agora/a/${agon.share_id}`;
   const title = `Agon: ${truncateForTitle(agon.topic)}`;
   const image = buildOgImageUrl(agon.share_id);
+  // Random share IDs from looksLikeShareId() are the public-shareable
+  // surface and remain indexable. Named slugs (e.g. `harry-brodsky`)
+  // were generated as personalized outreach pages and must NOT appear
+  // in search results or be discoverable from /sitemap.xml — they
+  // still resolve via direct link so the original cold emails work.
+  const isPublicShareable = looksLikeShareId(agon.share_id);
   return {
     title,
     description,
     alternates: { canonical: url },
-    robots: { index: true, follow: true },
+    robots: isPublicShareable
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
     openGraph: {
       title,
       description,
