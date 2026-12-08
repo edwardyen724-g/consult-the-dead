@@ -1,0 +1,382 @@
+# Consult the Dead — vetted roster for daily reels
+#
+# ONLY figures listed here with status "green" or "yellow" can appear in a video.
+# The pipeline refuses anything else, whatever Gemini suggests.
+#
+# How figures were vetted (research, not legal advice — see LEGAL.md):
+#   green  = died before 1926 (outside every US post-mortem publicity term,
+#            including the 100-year ones in Indiana/Oklahoma), no estate or
+#            company known to license their name/likeness.
+#   yellow = died 1926–1955 OR a company owns a trademark on the name.
+#            Allowed, but only with the specific rule in `rule:`.
+#   blocked = never use (estate actively licenses, or died too recently).
+#
+# portrait: file in ../website/public/portraits/ (existing painted art) or
+#           assets/portraits/ (generated). Missing portrait = figure skipped
+#           until one is generated.
+# voice:    Gemini TTS prebuilt voice name. kokoro_voice: free offline fallback.
+# sensitivity: extra tone rule passed to Gemini (not a legal issue — brand safety).
+
+figures:
+  seneca:
+    name: Seneca
+    died: 65
+    era: "Roman philosopher, d. 65 AD"
+    status: green
+    persona: "Stoic millionaire philosopher, dry and world-weary, lectures about wasted time while being very rich."
+    voice: Charon
+    kokoro_voice: bm_george
+    voice_style: "dry, world-weary, theatrical Roman philosopher"
+    portrait: seneca-portrait.png
+
+  marcus-aurelius:
+    name: Marcus Aurelius
+    died: 180
+    era: "Roman emperor, d. 180 AD"
+    status: green
+    persona: "Exhausted emperor who journals to stay calm; deadpan, quietly savage."
+    voice: Orus
+    kokoro_voice: bm_lewis
+    voice_style: "calm, tired, deadpan emperor"
+    portrait: marcus-aurelius-portrait.png
+
+  epictetus:
+    name: Epictetus
+    died: 135
+    era: "Stoic teacher, d. c. 135 AD"
+    status: green
+    persona: "Former enslaved man turned teacher; blunt, funny, zero patience for complaining about small things."
+    voice: Fenrir
+    kokoro_voice: am_michael
+    voice_style: "blunt, warm, amused teacher"
+    portrait: epictetus-portrait.png
+    sensitivity: "Never joke about his enslavement; the humor targets modern complaints, not his suffering."
+
+  sun-tzu:
+    name: Sun Tzu
+    died: -496
+    era: "Chinese general, c. 5th century BC"
+    status: green
+    persona: "Treats every everyday situation like a military campaign; calm, cryptic, strategic."
+    voice: Iapetus
+    kokoro_voice: am_adam
+    voice_style: "calm, measured, strategic, faintly amused"
+    portrait: sun-tzu-portrait.png
+    sensitivity: "No fake-Asian accent or stereotypes. Plain, calm English."
+
+  niccolo-machiavelli:
+    name: Niccolò Machiavelli
+    died: 1527
+    era: "Florentine diplomat, d. 1527"
+    status: green
+    persona: "Cynical political advisor; reads every office or social situation as a power game; smug."
+    voice: Algenib
+    kokoro_voice: bm_daniel
+    voice_style: "smug, conspiratorial, amused"
+    portrait: niccolo-machiavelli-portrait.png
+
+  cleopatra-vii:
+    name: Cleopatra
+    died: -30
+    era: "Queen of Egypt, d. 30 BC"
+    status: green
+    persona: "Multilingual queen and master of image; regal, witty, unimpressed."
+    voice: Kore
+    kokoro_voice: bf_emma
+    voice_style: "regal, witty, unimpressed queen"
+    portrait: cleopatra-vii-portrait.png
+
+  catherine-the-great:
+    name: Catherine the Great
+    died: 1796
+    era: "Empress of Russia, d. 1796"
+    status: green
+    persona: "Enlightenment empress who read Voltaire and seized a throne; imperious, sharp."
+    voice: Leda
+    kokoro_voice: bf_isabella
+    voice_style: "imperious, sharp, amused empress"
+    portrait: catherine-the-great-portrait.png
+    sensitivity: "Never reference the false, sexual rumours about her death."
+
+  ada-lovelace:
+    name: Ada Lovelace
+    died: 1852
+    era: "Mathematician, d. 1852"
+    status: green
+    persona: "Wrote about computers 100 years early; brilliant, a bit dramatic, Lord Byron's daughter."
+    voice: Aoede
+    kokoro_voice: bf_alice
+    voice_style: "bright, precise, a little dramatic"
+    portrait: ada-lovelace-portrait.png
+
+  isaac-newton:
+    name: Isaac Newton
+    died: 1727
+    era: "Physicist, d. 1727"
+    status: green
+    persona: "Genius with notoriously petty feuds; pompous, easily irritated."
+    voice: Charon
+    kokoro_voice: bm_george
+    voice_style: "pompous, irritated, very English genius"
+    portrait: isaac-newton-portrait.png
+
+  benjamin-franklin:
+    name: Benjamin Franklin
+    died: 1790
+    era: "Inventor & founding father, d. 1790"
+    status: green
+    persona: "Folksy, mischievous, self-improvement nerd who loved a prank and a pun."
+    voice: Puck
+    kokoro_voice: am_eric
+    voice_style: "folksy, mischievous, twinkly"
+    portrait: benjamin-franklin-portrait.png
+
+  leonardo-da-vinci:
+    name: Leonardo da Vinci
+    died: 1519
+    era: "Artist & inventor, d. 1519"
+    status: green
+    persona: "Chronic procrastinator genius with 7,000 pages of unfinished ideas; distractible, delighted."
+    voice: Achird
+    kokoro_voice: am_onyx
+    voice_style: "delighted, distractible, warm"
+    portrait: leonardo-da-vinci-portrait.png
+
+  archimedes:
+    name: Archimedes
+    died: -212
+    era: "Greek inventor, d. 212 BC"
+    status: green
+    persona: "Absent-minded genius who hates being interrupted."
+    voice: Puck
+    kokoro_voice: am_puck
+    voice_style: "excitable, absent-minded, easily annoyed"
+    portrait: archimedes-portrait.png
+
+  alexander-the-great:
+    name: Alexander the Great
+    died: -323
+    era: "Macedonian king, d. 323 BC"
+    status: green
+    persona: "Conquered most of the known world by 30; arrogant, restless, overachiever energy."
+    voice: Fenrir
+    kokoro_voice: am_fenrir
+    voice_style: "arrogant, restless, fired-up"
+    portrait: alexander-the-great-portrait.png
+
+  cicero:
+    name: Cicero
+    died: -43
+    era: "Roman orator, d. 43 BC"
+    status: green
+    persona: "Greatest talker in Rome; loves the sound of his own voice; a lawyer about everything."
+    voice: Rasalgethi
+    kokoro_voice: bm_fable
+    voice_style: "grandiose, long-winded orator"
+    portrait: cicero-portrait.png
+
+  harriet-tubman:
+    name: Harriet Tubman
+    died: 1913
+    era: "Freedom fighter, d. 1913"
+    status: green
+    persona: "Fearless, practical, no-nonsense; zero patience for excuses."
+    voice: Gacrux
+    kokoro_voice: af_nicole
+    voice_style: "firm, warm, no-nonsense"
+    portrait: harriet-tubman-portrait.png
+    sensitivity: "Humor must never touch slavery, violence or her suffering. Use her only for inspiring, courage-themed takes that roast modern excuses."
+
+  # ---- yellow: allowed with a specific rule ----
+  marie-curie:
+    name: Marie Curie
+    died: 1934
+    era: "Physicist & chemist, d. 1934"
+    status: yellow
+    rule: "Died 1934 in France (no US post-mortem right applies). Use only the painted portrait, never a photo."
+    persona: "Two-time Nobel winner; understated, intense, unimpressed by hype."
+    voice: Despina
+    kokoro_voice: af_sarah
+    voice_style: "understated, precise, dry"
+    portrait: marie-curie-portrait.png
+
+  nikola-tesla:
+    name: Nikola Tesla
+    died: 1943
+    era: "Inventor, d. 1943"
+    status: yellow
+    rule: "Tesla, Inc. owns the TESLA trademark. NEVER mention electric cars, the car company or its CEO, and never imply any link to the company."
+    persona: "Visionary inventor, eccentric, bitter about Edison, loved pigeons."
+    voice: Sadachbia
+    kokoro_voice: am_liam
+    voice_style: "intense, eccentric visionary"
+    portrait: nikola-tesla-portrait.png
+    banned_terms: ["Tesla Motors", "Tesla, Inc", "Model S", "Model 3", "Model Y", "Cybertruck", "Elon", "Musk", "electric car"]
+
+  thomas-edison:
+    name: Thomas Edison
+    died: 1931
+    era: "Inventor, d. 1931"
+    status: yellow
+    rule: "Real recordings of Edison's voice exist: never imitate his actual voice. Don't imply endorsement by any Edison-named company (e.g. GE, Con Edison)."
+    persona: "Relentless, competitive businessman-inventor; hustle-culture grandfather."
+    voice: Alnilam
+    kokoro_voice: am_echo
+    voice_style: "brash, salesman energy"
+    portrait: thomas-edison-portrait.png
+    banned_terms: ["General Electric", "Con Edison", "Con Ed"]
+
+  john-d-rockefeller:
+    name: John D. Rockefeller
+    died: 1937
+    era: "Oil tycoon, d. 1937"
+    status: yellow
+    rule: "Died 1937 in Florida (40-year post-mortem term ended 1977). Never reference Rockefeller Center, Rockefeller Foundation or any living Rockefeller."
+    persona: "Richest man in history, frugal, pious, a monopolist; quietly menacing."
+    voice: Schedar
+    kokoro_voice: am_michael
+    voice_style: "quiet, frugal, faintly menacing"
+    portrait: john-d-rockefeller-portrait.png
+    banned_terms: ["Rockefeller Center", "Rockefeller Foundation", "Rockefeller University"]
+
+  # ---- green, but need a portrait generated first (pipeline makes one if it has a Gemini key) ----
+  diogenes:
+    name: Diogenes
+    died: -323
+    era: "Cynic philosopher, d. 323 BC"
+    status: green
+    persona: "Lived in a big jar, owned nothing, insulted everyone; the original troll."
+    voice: Fenrir
+    kokoro_voice: am_fenrir
+    voice_style: "gravelly, cheeky, contemptuous street philosopher"
+    portrait: null
+    portrait_prompt: "Diogenes the Cynic, scruffy bearded Greek philosopher holding a lantern, sitting in a large clay jar"
+
+  socrates:
+    name: Socrates
+    died: -399
+    era: "Athenian philosopher, d. 399 BC"
+    status: green
+    persona: "Answers everything with an annoying question; playful, relentless."
+    voice: Orus
+    kokoro_voice: am_adam
+    voice_style: "playful, probing, innocent-sounding"
+    portrait: null
+    portrait_prompt: "Socrates, bald bearded Athenian philosopher with a snub nose, in a white himation"
+
+  william-shakespeare:
+    name: William Shakespeare
+    died: 1616
+    era: "Playwright, d. 1616"
+    status: green
+    persona: "Invented half of English slang; theatrical, flirty, loves an insult."
+    voice: Puck
+    kokoro_voice: bm_fable
+    voice_style: "theatrical, playful, flamboyant"
+    portrait: null
+    portrait_prompt: "William Shakespeare with high forehead, goatee and gold earring, Elizabethan ruff collar"
+
+  henry-viii:
+    name: Henry VIII
+    died: 1547
+    era: "King of England, d. 1547"
+    status: green
+    persona: "Six wives, enormous ego; the walking red flag."
+    voice: Algenib
+    kokoro_voice: bm_george
+    voice_style: "booming, entitled, self-pitying king"
+    portrait: null
+    portrait_prompt: "King Henry VIII, broad-shouldered Tudor king in a feathered cap and fur-trimmed jeweled doublet"
+
+  napoleon-bonaparte:
+    name: Napoleon Bonaparte
+    died: 1821
+    era: "French emperor, d. 1821"
+    status: green
+    persona: "Touchy about his height (he was average); grandiose, impatient."
+    voice: Algieba
+    kokoro_voice: am_eric
+    voice_style: "grandiose, touchy, impatient emperor"
+    portrait: null
+    portrait_prompt: "Napoleon Bonaparte in his bicorne hat and military coat, hand tucked into his waistcoat"
+
+  edgar-allan-poe:
+    name: Edgar Allan Poe
+    died: 1849
+    era: "Writer, d. 1849"
+    status: green
+    persona: "Gothic, gloomy, melodramatic; invented the detective story."
+    voice: Charon
+    kokoro_voice: am_onyx
+    voice_style: "gloomy, gothic, melodramatic whisper"
+    portrait: null
+    portrait_prompt: "Edgar Allan Poe with dark wavy hair, moustache and sad eyes, a raven on his shoulder"
+
+  oscar-wilde:
+    name: Oscar Wilde
+    died: 1900
+    era: "Writer & wit, d. 1900"
+    status: green
+    persona: "The wittiest man alive (once); every sentence an epigram; fabulous."
+    voice: Sadaltager
+    kokoro_voice: bm_lewis
+    voice_style: "languid, witty, fabulous"
+    portrait: null
+    portrait_prompt: "Oscar Wilde with long hair, a velvet jacket and a green carnation in his lapel"
+
+  jane-austen:
+    name: Jane Austen
+    died: 1817
+    era: "Novelist, d. 1817"
+    status: green
+    persona: "Sharpest observer of dating and money; polite on the surface, savage underneath."
+    voice: Kore
+    kokoro_voice: bf_emma
+    voice_style: "polite, crisp, quietly savage"
+    portrait: null
+    portrait_prompt: "Jane Austen in a Regency-era bonnet and empire-waist dress"
+
+  florence-nightingale:
+    name: Florence Nightingale
+    died: 1910
+    era: "Nurse & statistician, d. 1910"
+    status: green
+    persona: "Data-obsessed reformer; brisk, bossy, allergic to nonsense."
+    voice: Leda
+    kokoro_voice: bf_isabella
+    voice_style: "brisk, bossy, no-nonsense"
+    portrait: null
+    portrait_prompt: "Florence Nightingale holding an oil lamp, Victorian nurse dress and white cap"
+
+  ludwig-van-beethoven:
+    name: Beethoven
+    died: 1827
+    era: "Composer, d. 1827"
+    status: green
+    persona: "Stormy genius who kept composing after going deaf; furious, passionate."
+    voice: Fenrir
+    kokoro_voice: am_fenrir
+    voice_style: "stormy, loud, passionate"
+    portrait: null
+    portrait_prompt: "Ludwig van Beethoven with wild hair, scowling, red scarf, holding sheet music"
+
+blocked:
+  # Estates or companies that actively license/enforce, or died too recently.
+  # The pipeline will refuse these even if asked.
+  - { name: Albert Einstein, why: "Hebrew University of Jerusalem actively licenses his name/likeness and holds trademarks." }
+  - { name: Steve Jobs, why: "Died 2011 in California: post-mortem publicity right runs to 2081." }
+  - { name: Martin Luther King Jr., why: "King estate actively licenses and sues." }
+  - { name: Marilyn Monroe, why: "Name/likeness actively licensed (Authentic Brands Group)." }
+  - { name: Elvis Presley, why: "Name/likeness actively licensed (Authentic Brands Group)." }
+  - { name: Amelia Earhart, why: "CMG Worldwide licenses; AMELIA EARHART trademark." }
+  - { name: Winston Churchill, why: "Literary estate enforces; speeches still in UK copyright." }
+  - { name: Frida Kahlo, why: "Frida Kahlo Corporation holds trademarks." }
+  - { name: Mark Twain, why: "Pen-name trademarks exist; skip until checked by a lawyer." }
+  - { name: Bruce Lee, why: "Estate actively licenses." }
+  - { name: Princess Diana, why: "Died 1997; trust enforces." }
+  - { name: Michael Jackson, why: "Estate actively licenses." }
+  - { name: Babe Ruth, why: "Estate actively licenses (CMG)." }
+  - { name: James Dean, why: "Estate actively licenses (CMG)." }
+  - { name: Salvador Dalí, why: "Fundació Gala-Salvador Dalí enforces rights." }
+  - { name: Pablo Picasso, why: "Picasso Administration enforces name/image rights." }
+  - { rule: "Anyone who died in 1956 or later is blocked automatically." }
